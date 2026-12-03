@@ -12,7 +12,7 @@ import pandas as pd
 
 # Load environment variables
 load_dotenv()
-
+GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-20b")
 # Import providers based on availability
 try:
     from anthropic import Anthropic
@@ -108,8 +108,8 @@ Provide your analysis based on the structure above."""
             {"role": "user", "content": user_message}
         ]
         response = client.chat.completions.create(
-            model="llama-3.1-8b-instant",
-            max_tokens=1024,
+            model="openai/gpt-oss-20b",
+            max_tokens=2048,
             messages=messages,
         )
         return response.choices[0].message.content
@@ -207,8 +207,8 @@ Data Quality Score: {scan['data_quality_score']}
             # Groq requires system prompt as first message with role "system"
             groq_messages = [{"role": "system", "content": system_prompt}] + messages
             response = client.chat.completions.create(
-                model="llama-3.1-8b-instant",
-                max_tokens=1024,
+                model="openai/gpt-oss-20b",
+                max_tokens=2048,
                 messages=groq_messages,
             )
             response_text = response.choices[0].message.content
